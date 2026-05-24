@@ -1,33 +1,38 @@
 import java.util.*;
-
 class Solution {
     public int solution(int n, int[] lost, int[] reserve) {
+        int answer = 0;
         
         Arrays.sort(lost);
         Arrays.sort(reserve);
-
-        Set<Integer> s = new HashSet<>();
-        for (int l : lost) s.add(l);
-
-        // 자기꺼 먼저 
-        List<Integer> l = new ArrayList<>();
-        for (int r : reserve) {
-            if (s.contains(r)) {
-                s.remove(r); 
-            } else {
-                l.add(r);    
+        
+        Set<Integer> l = new HashSet<>();
+        Set<Integer> r = new HashSet<>();
+        
+        for(int num : lost){
+            l.add(num);
+        }
+        
+        for(int num : reserve){
+            r.add(num);
+        }
+        
+        for(int student: lost){
+            if(r.contains(student)){
+                r.remove(student);
+                l.remove(student);
             }
         }
-
-        // 빌려주기
-        for (int r : l) {
-            if (s.contains(r - 1)) {
-                s.remove(r - 1);
-            } else if (s.contains(r + 1)) {
-                s.remove(r + 1);
+        
+        for(int student: r){
+            if(l.contains(student-1)){
+                l.remove(student-1);
+            }else if(l.contains(student+1)){
+                l.remove(student+1);
             }
         }
-
-        return n - s.size();
+        
+        answer = n-l.size();
+        return answer;
     }
 }
