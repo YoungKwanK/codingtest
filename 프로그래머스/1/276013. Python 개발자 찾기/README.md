@@ -1,6 +1,6 @@
 # [level 1] Python 개발자 찾기 - 276013 
 
-[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/276013?language=mysql) 
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/276013) 
 
 ### 성능 요약
 
@@ -16,7 +16,7 @@
 
 ### 제출 일자
 
-2026년 01월 22일 14:17:23
+2026년 06월 22일 15:23:21
 
 ### 문제 설명
 
