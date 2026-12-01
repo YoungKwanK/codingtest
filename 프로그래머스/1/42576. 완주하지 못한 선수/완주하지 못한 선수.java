@@ -1,26 +1,23 @@
 import java.util.*;
+
 class Solution {
     public String solution(String[] participant, String[] completion) {
         String answer = "";
         
-        // Hashmap에 넣기
-        Map<String, Integer> people = new HashMap<>();
+        Map<String, Integer> maraton = new HashMap<>();
+        
         for(String p : participant){
-            people.put(p, people.getOrDefault(p,0)+1);
+            maraton.put(p, maraton.getOrDefault(p, 0)+1);
         }
         
-        // HashMap에서 빼기
-        for(String p : completion){
-            int count=people.get(p);
-            if(count==1) people.remove(p);
-            else{
-                people.put(p,count-1);
+        for(String c : completion){
+            maraton.put(c, maraton.get(c)-1);
+        }
+        
+        for(String m : maraton.keySet()){
+            if(maraton.get(m)!=0){
+                answer+=m;
             }
-        }
-        
-        // 정답 저장
-        for(String p : people.keySet()){
-            answer+=p;
         }
         return answer;
     }
