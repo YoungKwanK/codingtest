@@ -1,23 +1,23 @@
 import java.util.*;
+
 class Solution {
     public int[] solution(int[] array, int[][] commands) {
         int[] answer = new int[commands.length];
         
-        // commands의 수만큼 반복
-        for(int l=0; l<commands.length; l++){
-            int i = commands[l][0];
-            int j = commands[l][1];
-            int k = commands[l][2];
-            
-            // 자른 값 저장
-            int[] temp = new int[j-i+1];
-            int num=0;
-            for(int o=i-1; o<j; o++){
-                temp[num]=array[o];
-                num++;
+        int T = 0;
+        
+        // 모든 케이스에 대해
+        while(T<commands.length){
+            List<Integer> li = new ArrayList<>();
+            // 한 케이스에서 i부터 j까지 뽑아내기
+            for(int i=0; i<array.length; i++){
+                if(i>commands[T][1]-1) break;
+                if(i>=commands[T][0]-1) li.add(array[i]);
             }
-            Arrays.sort(temp);
-            answer[l]=temp[k-1];
+            // 정렬 후 k번째 수 뽑기
+            li.sort((a1, a2)->a1-a2);
+            answer[T]=li.get(commands[T][2]-1);
+            T++;
         }
         return answer;
     }
