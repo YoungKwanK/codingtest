@@ -1,38 +1,38 @@
 import java.util.*;
+
 class Solution {
     public int[] solution(String[] id_list, String[] report, int k) {
         int[] answer = new int[id_list.length];
         
-        // id_list만큼 신고한 사람 당한 사람 map 구현
-        Map<String, Set> start_id = new HashMap<>();
-        Map<String, Set> end_id = new HashMap<>();
-        
+        // 신고한 사람, 신고당한 사람 별 map 만들기
+        Map<String, Set<String>> start = new HashMap<>();
+        Map<String, Set<String>> end = new HashMap<>();
         for(String id : id_list){
-            start_id.put(id, new HashSet<>());
-            end_id.put(id, new HashSet<>());
+            start.put(id, new HashSet<>());
+            end.put(id, new HashSet<>());
         }
         
-        // report를 보고 신고 건수 구분
-        for(String people : report){
-            String[] temp = people.split(" ");
-            start_id.get(temp[0]).add(temp[1]);
-            end_id.get(temp[1]).add(temp[0]);
+        // 신고한 ID로 map 채우기
+        for(String temp : report){
+            String[] id = temp.split(" ");
+            start.get(id[0]).add(id[1]);
+            end.get(id[1]).add(id[0]);
         }
         
-        // 신고한 사람의 수가 k가 넘을 시
-        List<String> target = new ArrayList<>();
-        for(String people : id_list){
-            if(end_id.get(people).size()>=k) target.add(people);
+        // k이상 신고먹은 id리스트 만들기
+        List<String> k_list = new ArrayList<>();
+        for(String id : id_list){
+            if(end.get(id).size()>=k) k_list.add(id);
         }
         
-        // 결과 
+        // 결과 출력
         for(int i=0; i<id_list.length; i++){
-            for(String people : target){
-                if(start_id.get(id_list[i]).contains(people)) answer[i]++;
+            int count=0;
+            for(String id : k_list){
+                if(start.get(id_list[i]).contains(id)) count++;
             }
+            answer[i]=count;
         }
-        
-        
         return answer;
     }
 }
